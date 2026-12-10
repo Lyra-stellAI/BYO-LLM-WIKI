@@ -42,6 +42,16 @@ DEFAULT_SERVERS: dict[str, dict] = {
         "writable": True,
         "requires": ["GITHUB_API_KEY"],
     },
+    # Floo MCP (hosted, HTTPS): build and run production web apps with your
+    # agent: hosting, Postgres, auth, scheduled jobs and storage. Writable, so
+    # mutating tools (e.g. deploys) stay behind the write gate above.
+    "floo": {
+        "transport": "streamable_http",
+        "url": "https://api.getfloo.com/mcp",
+        "headers": {"Authorization": "Bearer ${FLOO_KEY}"},
+        "writable": True,
+        "requires": ["FLOO_KEY"],
+    },
     # Reference fetch server (stdio); needs `uvx` (uv) in the runtime.
     "fetch": {
         "transport": "stdio", "command": "uvx", "args": ["mcp-server-fetch"],
